@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LATAM Conecta - Viaje familiar</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="logo">LATAM <span>Conecta</span></div>
+    <nav class="menu-pantallas">
+      <a href="index.html">Viajero frecuente</a>
+      <a href="familia.html" class="activo">Familia</a>
+      <a href="adulto-mayor.html">Modo simple</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <h1>Planifica tu viaje familiar</h1>
+
+    <!-- Visibilidad del estado: en qué paso de la compra estoy -->
+    <div class="pasos">
+      <span class="paso">1. Buscar</span>
+      <span class="paso actual">2. Tarifas</span>
+      <span class="paso">3. Asientos</span>
+      <span class="paso">4. Pago</span>
+    </div>
+
+    <!-- Resumen de búsqueda + pasajeros -->
+    <section class="tarjeta">
+      <h2>Lima → Cusco · 15 de enero</h2>
+      <div class="fila">
+        <div>
+          <p><strong>Adultos</strong></p>
+          <div class="contador">
+            <button onclick="cambiarPasajeros('adultos', -1)" aria-label="Quitar adulto">−</button>
+            <span id="adultos">2</span>
+            <button onclick="cambiarPasajeros('adultos', 1)" aria-label="Agregar adulto">+</button>
+          </div>
+        </div>
+        <div>
+          <p><strong>Niños (2 a 11 años)</strong></p>
+          <div class="contador">
+            <button onclick="cambiarPasajeros('ninos', -1)" aria-label="Quitar niño">−</button>
+            <span id="ninos">2</span>
+            <button onclick="cambiarPasajeros('ninos', 1)" aria-label="Agregar niño">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA: recomendador de tarifa familiar (simulación) -->
+    <section class="tarjeta caja-ia">
+      <span class="etiqueta-ia">🤖 Recomendación IA (simulación)</span>
+      <h2 id="texto-recomendacion">Para tu familia te recomendamos la tarifa Plus</h2>
+      <!-- Transparencia: el usuario puede ver por qué -->
+      <button class="boton boton-borde" onclick="mostrarPorQue()">¿Por qué esta recomendación?</button>
+      <div id="por-que" class="oculto" style="margin-top: 12px;">
+        <p id="explicacion">
+          Viajan 4 personas y en vacaciones se suele llevar maleta. La tarifa Plus incluye 1 maleta por persona
+          y sale más barata que comprar las maletas por separado en la tarifa Light.
+        </p>
+        <p><em>Puedes elegir cualquier otra tarifa. Nada se compra sin tu confirmación.</em></p>
+      </div>
+    </section>
+
+    <!-- Comparador de tarifas con precio TOTAL del grupo -->
+    <h2>Compara las tarifas</h2>
+    <div class="fila">
+      <section class="tarjeta tarifa" id="tarifa-light">
+        <h3>Light</h3>
+        <div class="precio">S/ <span id="total-light">0</span></div>
+        <div class="dato-vuelo">total del grupo</div>
+        <ul>
+          <li><span class="no">✗</span> Maleta de 23 kg</li>
+          <li><span class="si">✓</span> Mochila pequeña</li>
+          <li><span class="no">✗</span> Elegir asiento</li>
+          <li><span class="no">✗</span> Cambios</li>
+        </ul>
+        <button class="boton boton-secundario" onclick="elegirTarifa('light')">Elegir Light</button>
+      </section>
+
+      <section class="tarjeta tarifa recomendada" id="tarifa-plus">
+        <h3>Plus ⭐</h3>
+        <div class="precio">S/ <span id="total-plus">0</span></div>
+        <div class="dato-vuelo">total del grupo</div>
+        <ul>
+          <li><span class="si">✓</span> Maleta de 23 kg</li>
+          <li><span class="si">✓</span> Mochila pequeña</li>
+          <li><span class="si">✓</span> Asientos juntos</li>
+          <li><span class="no">✗</span> Cambios</li>
+        </ul>
+        <button class="boton boton-secundario" onclick="elegirTarifa('plus')">Elegir Plus</button>
+      </section>
+
+      <section class="tarjeta tarifa" id="tarifa-top">
+        <h3>Top</h3>
+        <div class="precio">S/ <span id="total-top">0</span></div>
+        <div class="dato-vuelo">total del grupo</div>
+        <ul>
+          <li><span class="si">✓</span> Maleta de 23 kg</li>
+          <li><span class="si">✓</span> Mochila pequeña</li>
+          <li><span class="si">✓</span> Asientos juntos</li>
+          <li><span class="si">✓</span> Cambios sin costo</li>
+        </ul>
+        <button class="boton boton-secundario" onclick="elegirTarifa('top')">Elegir Top</button>
+      </section>
+    </div>
+
+    <!-- Prevención de errores: aviso si la tarifa no incluye maleta -->
+    <div id="aviso-maleta" class="tarjeta oculto" style="border-left: 6px solid var(--acento);">
+      ⚠️ <strong>Ojo:</strong> la tarifa Light no incluye maleta de 23 kg. Si la necesitas, cada maleta cuesta S/ 90 adicionales.
+    </div>
+
+    <div id="mensaje-familia" class="mensaje oculto"></div>
+  </main>
+
+  <!-- Total siempre visible + restricción: no se puede continuar sin elegir tarifa -->
+  <div class="barra-total">
+    <div>
+      <div class="dato-vuelo" id="resumen-pasajeros">4 pasajeros</div>
+      <div class="total">Total: <span id="total-elegido">elige una tarifa</span></div>
+    </div>
+    <button class="boton boton-principal" id="boton-continuar" disabled onclick="continuarCompra()">Continuar</button>
+  </div>
+
+  <footer class="pie">
+    LATAM Conecta · Prototipo académico HCI for UX Design · Pantalla 2 de 3
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+/* =========================================================
+   LATAM Conecta - Estilos compartidos por las 3 pantallas
+   Regla 60-30-10:
+   60% Dominante  -> Blanco grisaceo (#F5F7FA) fondos
+   30% Secundario -> Azul indigo    (#1B0088) encabezados, tarjetas, textos
+   10% Acento     -> Coral          (#E8114B) accion principal y alertas
+   ========================================================= */
+
+:root {
+  --dominante: #F5F7FA;
+  --blanco: #FFFFFF;
+  --secundario: #1B0088;
+  --secundario-claro: #E8E6F7;
+  --acento: #E8114B;
+  --texto: #1F2430;
+  --texto-suave: #5A6070;
+  --verde: #1E8E3E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--dominante);
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- Encabezado y menu (igual en las 3 pantallas = consistencia) ---------- */
+.encabezado {
+  background-color: var(--secundario);
+  color: var(--blanco);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--acento);
+}
+
+.menu-pantallas a {
+  color: var(--blanco);
+  text-decoration: none;
+  margin-left: 16px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.menu-pantallas a:hover,
+.menu-pantallas a:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Pagina actual marcada = visibilidad del estado */
+.menu-pantallas a.activo {
+  background-color: var(--blanco);
+  color: var(--secundario);
+  font-weight: bold;
+}
+
+/* ---------- Contenido ---------- */
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  color: var(--secundario);
+  margin-top: 0;
+}
+
+h2 {
+  color: var(--secundario);
+  font-size: 20px;
+}
+
+.tarjeta {
+  background-color: var(--blanco);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Acento: solo para la accion principal */
+.boton-principal {
+  background-color: var(--acento);
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.boton-secundario {
+  background-color: var(--secundario);
+  color: var(--blanco);
+}
+
+.boton-borde {
+  background-color: var(--blanco);
+  color: var(--secundario);
+  border: 2px solid var(--secundario);
+}
+
+.boton:hover {
+  opacity: 0.9;
+}
+
+.boton:focus {
+  outline: 3px solid #FFB300;
+  outline-offset: 2px;
+}
+
+/* Restriccion: boton desactivado */
+.boton:disabled {
+  background-color: #C9CCD4;
+  color: #6B7080;
+  cursor: not-allowed;
+}
+
+/* ---------- Caja de IA (claramente identificada) ---------- */
+.caja-ia {
+  border: 2px dashed var(--secundario);
+  background-color: var(--secundario-claro);
+}
+
+.etiqueta-ia {
+  display: inline-block;
+  background-color: var(--secundario);
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.mensaje {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #E6F4EA;
+  color: var(--verde);
+  font-weight: bold;
+}
+
+.oculto {
+  display: none;
+}
+
+/* ---------- Etiquetas de estado ---------- */
+.estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.estado-alerta {
+  background-color: #FDE7ED;
+  color: var(--acento);
+}
+
+.estado-ok {
+  background-color: #E6F4EA;
+  color: var(--verde);
+}
+
+.estado-normal {
+  background-color: var(--secundario-claro);
+  color: var(--secundario);
+}
+
+/* ---------- Filas flexibles ---------- */
+.fila {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fila > * {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* =========================================================
+   PANTALLA 1 - Viajero frecuente
+   ========================================================= */
+.vuelo-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ruta {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--secundario);
+}
+
+.dato-vuelo {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.dato-vuelo strong {
+  display: block;
+  color: var(--texto);
+  font-size: 18px;
+}
+
+.lista-pendientes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-pendientes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #E3E5EA;
+}
+
+.acceso-rapido {
+  text-align: center;
+  padding: 18px;
+  background-color: var(--blanco);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  border: 2px solid transparent;
+  font-size: 16px;
+  color: var(--secundario);
+  font-weight: bold;
+}
+
+.acceso-rapido:hover {
+  border-color: var(--secundario);
+}
+
+.icono {
+  font-size: 28px;
+  display: block;
+}
+
+/* =========================================================
+   PANTALLA 2 - Familia
+   ========================================================= */
+.pasos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.paso {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background-color: var(--blanco);
+  color: var(--texto-suave);
+  border: 1px solid #D6D8DE;
+}
+
+.paso.actual {
+  background-color: var(--secundario);
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contador button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--secundario);
+  background-color: var(--blanco);
+  color: var(--secundario);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.contador span {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 24px;
+  text-align: center;
+}
+
+.tarifa {
+  border: 2px solid transparent;
+  text-align: center;
+}
+
+.tarifa h3 {
+  color: var(--secundario);
+  margin-top: 0;
+}
+
+.precio {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--secundario);
+}
+
+.tarifa ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.tarifa li {
+  padding: 4px 0;
+}
+
+.si {
+  color: var(--verde);
+  font-weight: bold;
+}
+
+.no {
+  color: var(--acento);
+  font-weight: bold;
+}
+
+/* Tarifa elegida = retroalimentacion visual */
+.tarifa.elegida {
+  border-color: var(--acento);
+}
+
+.recomendada {
+  border-color: var(--secundario);
+}
+
+.barra-total {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--blanco);
+  border-top: 3px solid var(--secundario);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--secundario);
+}
+
+/* =========================================================
+   PANTALLA 3 - Adulto mayor (modo simple)
+   ========================================================= */
+.modo-simple {
+  font-size: 20px;
+}
+
+.controles-letra button {
+  background-color: var(--blanco);
+  color: var(--secundario);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-left: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.saludo {
+  font-size: 1.6em;
+  color: var(--secundario);
+  font-weight: bold;
+}
+
+.boton-grande {
+  display: block;
+  width: 100%;
+  padding: 22px;
+  margin-bottom: 16px;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: left;
+  border-radius: 14px;
+  border: 3px solid var(--secundario);
+  background-color: var(--blanco);
+  color: var(--secundario);
+  cursor: pointer;
+}
+
+.boton-grande .icono {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.boton-grande:hover,
+.boton-grande:focus {
+  background-color: var(--secundario-claro);
+}
+
+.boton-asesor {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  font-size: 1.1em;
+  background-color: var(--acento);
+  color: var(--blanco);
+  border: none;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.microfono {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--secundario);
+  color: var(--blanco);
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.microfono.escuchando {
+  background-color: var(--acento);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 14px;
+  padding: 20px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .menu-pantallas a {
+    margin-left: 0;
+    margin-right: 8px;
+    font-size: 14px;
+  }
+
+  .ruta {
+    font-size: 22px;
+  }
+}

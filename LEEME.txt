@@ -1,0 +1,12 @@
+LATAM Conecta - Prototipo (Parte II)
+
+Cómo abrirlo: descomprime la carpeta y abre index.html con doble clic (Chrome recomendado).
+
+Archivos:
+- index.html         -> Pantalla 1: Viajero frecuente (asistente IA predictivo, simulación)
+- familia.html       -> Pantalla 2: Familia (recomendador IA de tarifa, simulación)
+- adulto-mayor.html  -> Pantalla 3: Modo simple (asistente de voz multimodal, simulación + lectura en voz alta real)
+- css/estilos.css    -> estilos compartidos y paleta 60-30-10
+- js/app.js          -> interacciones de las 3 pantallas
+
+Navegación: menú superior en las 3 pantallas.
